@@ -1,5 +1,5 @@
 ---
-title: "What Is a CAPTCHA? The Challenge-Response Test Explained"
+title: "What Is a CAPTCHA Challenge Response? How the Test Works"
 titleTemplate: false
 description: "What a CAPTCHA challenge-response test is, how the server checks the answer, the main kinds of captcha in use today and why text captchas are easy for OCR."
 headline: "What is a CAPTCHA challenge-response test?"
@@ -17,7 +17,7 @@ faq: [{"q": "Is a CAPTCHA the same as reCAPTCHA?", "a": "No. CAPTCHA is the gene
 
 ## What the letters stand for
 
-CAPTCHA is short for "Completely Automated Public Turing test to tell Computers and Humans Apart". The name comes from a 2003 paper by Luis von Ahn, Manuel Blum, Nicholas Hopper and John Langford at Carnegie Mellon University. "Turing test" points at the idea behind it: a test that people pass easily and programs do not. "Completely automated" means a computer, not a person, makes the test and grades it.
+CAPTCHA stands for Completely Automated Public Turing test to tell Computers and Humans Apart. The name comes from a 2003 paper by Luis von Ahn, Manuel Blum, Nicholas Hopper and John Langford at Carnegie Mellon University. "Turing test" points at the idea behind it: a test that people pass easily and programs do not. "Completely automated" means a computer, not a person, makes the test and grades it.
 
 ## How the challenge and the response work
 
@@ -41,11 +41,13 @@ The checking has to happen on the server. A captcha that only checks the answer 
 | Managed challenge | Usually nothing; the browser runs checks in the background | Cloudflare Turnstile |
 | Audio | Type the words or digits you hear | The accessible fallback of most image captchas |
 
+Traditional captchas with distorted text ask everyone the same kind of question. Because a picture of letters shuts out people who use screen readers, image captchas usually come with an audio version. Score-based checks work the other way round: they look at the IP address, the browser and how the visitor behaves on the page, let most people through without a task, and show a challenge only to visitors they rate as high risk.
+
 The newer kinds moved the test away from the image. reCAPTCHA v3 and Turnstile look at signals from the browser and the request rather than asking you to read anything. Their responses are tokens the site must verify with the provider's API on its own server. For a worked example of that server-side check, see [Cloudflare Turnstile in NestJS](https://www.halit.org/posts/cloudflare-turnstile-nestjs).
 
 ## Why plain text captchas are weak
 
-A text captcha bets that reading warped letters is hard for a computer. That bet stopped holding once neural networks became the normal tool for reading text. A text captcha from one site usually has a fixed style: the same fonts, the same length, the same alphabet and the same kind of noise. A model trained on a few thousand labelled examples of that one style learns it.
+A text captcha bets that reading warped letters is hard for a computer. That bet stopped holding once neural networks became the normal tool for reading text. Modern OCR engines and the vision models behind artificial intelligence tools read distorted text well. A text captcha from one site usually has a fixed style: the same fonts, the same length, the same alphabet and the same kind of noise. A model trained on a few thousand labelled examples of that one style learns it.
 
 This project is a small, concrete case. The model in this repository reads [E-captcha](/) images: five letters from a 19-letter alphabet on a 200 x 50 grayscale image. It is a [CRNN](/guide/crnn) with five convolutional blocks and a two-layer bidirectional LSTM, trained with [CTC loss](/guide/ctc-loss). The README reports about 95% accuracy on E-captcha. That number holds for that one captcha style only, and the model reads nothing else, but it shows how little it takes. The [synthetic data generator](/blog/what-is-a-captcha-code) in the repo produces unlimited training images in the same style.
 

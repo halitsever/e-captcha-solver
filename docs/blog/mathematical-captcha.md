@@ -1,5 +1,5 @@
 ---
-title: "Math CAPTCHA: How It Works and Where It Falls Short"
+title: "Mathematical CAPTCHA: How It Works and Where It Falls Short"
 titleTemplate: false
 description: "How a mathematical captcha works, how to build one that is checked on the server, and why a sum like 3 + 4 stops simple bots but little else. Python example."
 headline: "Math CAPTCHAs: how they work and where they fall short"
@@ -12,7 +12,7 @@ faq: [{"q": "Is a math captcha secure?", "a": "It stops simple spam bots. It doe
 
 <p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
 
-<p class="lead">A math captcha asks a simple sum, such as "What is 3 + 4?", before a form is accepted. It is common in WordPress and other form plugins because it is easy to add and easy for people. This page explains how one works, how to build it so it is checked properly, and what it does not protect against.</p>
+<p class="lead">A mathematical captcha, or math CAPTCHA, asks the visitor to solve a small sum, such as "What is 3 + 4?", before a form is accepted. It is common in WordPress and other form plugins because it is easy to add and easy for people. This page explains how one works, how to build it so it is checked properly, and what it does not protect against.</p>
 
 ## How a math captcha works
 
