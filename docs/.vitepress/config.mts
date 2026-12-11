@@ -34,7 +34,7 @@ function postJsonLd(fm: Record<string, any>, url: string, desc: string) {
       url,
       mainEntityOfPage: url,
       datePublished: fm.date,
-      dateModified: fm.date,
+      dateModified: fm.updated ?? fm.date,
       inLanguage: fm.lang ?? 'en',
       image: `${site}og.png`,
       keywords: fm.keyword,
@@ -100,6 +100,7 @@ export default defineConfig({
     fm.head ??= []
     fm.head.push(['meta', { property: 'og:type', content: fm.date ? 'article' : 'website' }])
     if (fm.date) fm.head.push(['script', { type: 'application/ld+json' }, JSON.stringify(postJsonLd(fm, url, desc))])
+    if (fm.updated) fm.head.push(['meta', { property: 'article:modified_time', content: fm.updated }])
     for (const [lang, path] of Object.entries(fm.hreflang ?? {})) {
       fm.head.push(['link', { rel: 'alternate', hreflang: lang, href: site + path }])
     }
