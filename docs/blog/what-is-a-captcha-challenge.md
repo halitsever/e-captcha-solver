@@ -34,7 +34,7 @@ The checking has to happen on the server. A captcha that only checks the answer 
 | Kind | What you do | Example |
 | --- | --- | --- |
 | Text captcha | Type the distorted letters or digits in an image | Older login and signup forms, government sites |
-| Math captcha | Answer a sum such as "3 + 4" | WordPress and form plugins |
+| [Math captcha](/blog/mathematical-captcha) | Answer a sum such as "3 + 4" | WordPress and form plugins |
 | Image selection | Click every tile that shows a bus or a crosswalk | reCAPTCHA v2 image challenges |
 | Checkbox | Tick "I'm not a robot" and only get a puzzle if the widget is unsure | reCAPTCHA v2, hCaptcha |
 | Invisible or score based | Nothing; the site gets a risk score from your behaviour | reCAPTCHA v3, which returns a score from 0.0 to 1.0 |

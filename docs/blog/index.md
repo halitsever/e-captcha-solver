@@ -14,7 +14,7 @@ What a CAPTCHA challenge-response test is, how the server checks the answer, the
 
 ## [Math CAPTCHAs: how they work and where they fall short](/blog/mathematical-captcha)
 
-How a mathematical captcha works, how to build one that is checked on the server, and why a sum like 3 + 4 stops simple bots but little else. Python example.
+What a mathematical captcha looks like, a server-checked Python version, and how bots beat it: a regex reads the sum, and guessing 10 wins 1 time in 9.
 
 ## [Why Google shows an "unusual traffic" captcha](/blog/google-captcha-unusual-traffic)
 

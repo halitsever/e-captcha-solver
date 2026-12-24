@@ -92,4 +92,5 @@ Tesseract is built for clean printed text. Noisy, overlapping captcha letters ar
 - [What is a captcha code?](/blog/what-is-a-captcha-code)
 - [Python OCR: image to text with and without Tesseract](/blog/python-ocr-image-to-text)
 - [Tesseract vs a trained CRNN for captcha text](/blog/tesseract-vs-crnn-captcha)
+- [Math captcha examples and how bots solve them](/blog/mathematical-captcha)
 - [All posts](/blog/)
