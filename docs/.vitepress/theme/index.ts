@@ -9,6 +9,7 @@ import Landing from './Landing.vue'
 import SampleFigure from './SampleFigure.vue'
 import ArchFigure from './ArchFigure.vue'
 import CtcDecode from './CtcDecode.vue'
+import CaptchaFinder from './CaptchaFinder.vue'
 
 export default {
   extends: DefaultTheme,
@@ -17,5 +18,6 @@ export default {
     app.component('SampleFigure', SampleFigure)
     app.component('ArchFigure', ArchFigure)
     app.component('CtcDecode', CtcDecode)
+    app.component('CaptchaFinder', CaptchaFinder)
   },
 } satisfies Theme
