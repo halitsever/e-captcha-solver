@@ -42,7 +42,7 @@ Captcha ne demek, captcha kodu ve captcha doğrulaması nedir? Sitelerin neden b
 
 ## [What reCAPTCHA is and how it decides](/blog/what-is-recaptcha)
 
-reCAPTCHA is Google's service that tells people from bots on websites. How the v2 checkbox, invisible v2 and score-based v3 work, and what the site sees.
+reCAPTCHA is Google's check that a visitor is a person, not a bot. Pick what you see: a checkbox, pictures, a badge, a QR code or recaptcha.net in Screen Time.
 
 ## [recaptcha.net: why that domain shows up](/blog/what-is-recaptcha-net)
 
