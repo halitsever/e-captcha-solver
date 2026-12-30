@@ -1,7 +1,5 @@
 <p align="center" class="logo-section">
-<img src="/.github/assets/logo.svg" height="80" width="80" alt="E-Captcha Solver logo"/>
-</br>
-  <img src="https://halitsever-api.vercel.app/api/repo-title?title=E-Captcha+Solver">
+<img src="assets/readme-banner.webp" width="100%" alt="E-Captcha Solver: text captcha solver in Python"/>
 
 <p align="center">
 E-captcha solver: a text captcha solver in Python. A PyTorch CRNN-CTC captcha OCR model reads E-captcha text captchas with ~95% accuracy, with Python, FastAPI and Node.js (ONNX) inference<br>
