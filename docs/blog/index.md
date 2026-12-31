@@ -16,9 +16,9 @@ What a CAPTCHA challenge-response test is, how the server checks the answer, the
 
 What a mathematical captcha looks like, a server-checked Python version, and how bots beat it: a regex reads the sum, and guessing 10 wins 1 time in 9.
 
-## [Why Google shows an "unusual traffic" captcha](/blog/google-captcha-unusual-traffic)
+## ["Our systems have detected unusual traffic": how to fix it](/blog/google-captcha-unusual-traffic)
 
-Why Google says it detected unusual traffic from your computer network, what causes the reCAPTCHA page (VPNs, shared networks, malware) and what to do about it.
+Google says it detected unusual traffic from your computer network? Pick your device and connection to get the steps that stop it, on iPhone too.
 
 ## [What is a captcha code?](/blog/what-is-a-captcha-code)
 
