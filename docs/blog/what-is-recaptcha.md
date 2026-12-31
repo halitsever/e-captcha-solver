@@ -95,5 +95,5 @@ The real one is. It runs inside the page and never asks you to paste a command, 
 
 - [What is a CAPTCHA challenge-response test?](/blog/what-is-a-captcha-challenge)
 - [recaptcha.net: why that domain shows up](/blog/what-is-recaptcha-net)
-- [Why a captcha says verification failed](/blog/recaptcha-verification-failed)
+- [Why reCAPTCHA verification failed, and what to do](/blog/recaptcha-verification-failed)
 - [All posts](/blog/)

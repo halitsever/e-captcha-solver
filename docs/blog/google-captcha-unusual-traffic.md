@@ -88,5 +88,5 @@ Not necessarily. Shared VPNs and networks are more common causes. If it keeps ha
 
 - [What is a CAPTCHA challenge-response test?](/blog/what-is-a-captcha-challenge)
 - [What reCAPTCHA is and how it decides](/blog/what-is-recaptcha)
-- [Why a captcha says verification failed](/blog/recaptcha-verification-failed)
+- [Why reCAPTCHA verification failed, and what to do](/blog/recaptcha-verification-failed)
 - [All posts](/blog/)

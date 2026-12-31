@@ -11,6 +11,7 @@ import ArchFigure from './ArchFigure.vue'
 import CtcDecode from './CtcDecode.vue'
 import CaptchaFinder from './CaptchaFinder.vue'
 import UnusualTraffic from './UnusualTraffic.vue'
+import RecaptchaFail from './RecaptchaFail.vue'
 
 export default {
   extends: DefaultTheme,
@@ -21,5 +22,6 @@ export default {
     app.component('CtcDecode', CtcDecode)
     app.component('CaptchaFinder', CaptchaFinder)
     app.component('UnusualTraffic', UnusualTraffic)
+    app.component('RecaptchaFail', RecaptchaFail)
   },
 } satisfies Theme

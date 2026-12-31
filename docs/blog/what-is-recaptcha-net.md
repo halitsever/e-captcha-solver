@@ -53,6 +53,6 @@ You can, but forms that use reCAPTCHA from that domain will then fail to load th
 ## Related posts
 
 - [What reCAPTCHA is and how it decides](/blog/what-is-recaptcha)
-- [Why a captcha says verification failed](/blog/recaptcha-verification-failed)
+- [Why reCAPTCHA verification failed, and what to do](/blog/recaptcha-verification-failed)
 - [Fake captchas that ask you to run a command](/blog/fake-captcha-scam)
 - [All posts](/blog/)

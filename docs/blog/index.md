@@ -48,9 +48,9 @@ reCAPTCHA is Google's check that a visitor is a person, not a bot. Pick what you
 
 recaptcha.net is the domain Google offers for reCAPTCHA where google.com is blocked. Why it shows up in Screen Time, logs and blockers, and if it is safe.
 
-## [Why a captcha says verification failed](/blog/recaptcha-verification-failed)
+## [Why reCAPTCHA verification failed, and what to do](/blog/recaptcha-verification-failed)
 
-reCAPTCHA verification failed or captcha not working? The usual causes for visitors and for site owners, from expired tokens to blocked scripts, with fixes.
+Pick the message you see and get the steps that fit, or paste Google's error code if you run the site. Covers expired tokens, blocked scripts and wrong keys.
 
 ## [Fake captchas that ask you to run a command](/blog/fake-captcha-scam)
 
