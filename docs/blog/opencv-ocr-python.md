@@ -1,20 +1,70 @@
 ---
-title: "OCR With OpenCV in Python: What It Can Do"
+title: "OCR With OpenCV in Python: Clean the Image, Copy the Code"
 titleTemplate: false
-description: "OpenCV does OCR in its dnn module: a text detector plus a CRNN recognizer with CTC decoding. How the API works in Python and how it compares with this repo."
-headline: "Text recognition with OpenCV's dnn module"
+description: "Clean a photo or scan for OCR and copy the Python code. Try OpenCV's threshold, blur and resize on your own image, then let Tesseract read the text."
+headline: "OCR with OpenCV and Tesseract in Python"
 date: "2026-11-28"
+updated: "2026-12-31"
 keyword: "ocr opencv python"
-faq: [{"q": "Can OpenCV do OCR?", "a": "Yes, through its dnn module since OpenCV 4.5: TextDetectionModel finds text and TextRecognitionModel reads it with a CRNN model and CTC decoding. You supply the model file."}, {"q": "Does OpenCV include OCR models?", "a": "No. The OpenCV tutorial links pretrained ONNX models, such as a CRNN for digits and lowercase letters, that you download separately."}, {"q": "Is OpenCV OCR better than Tesseract?", "a": "They suit different text. Tesseract is built for printed documents; OpenCV's detector and CRNN suit text in photos. Neither reads a distorted captcha style well without training on it."}]
+faq: [{"q": "Can OpenCV do OCR?", "a": "Not by itself. Most people use OpenCV to clean the image and Tesseract to read it. OpenCV can also run a text recognition model, but you have to supply the model file."}, {"q": "Which threshold is best for OCR?", "a": "Otsu for a scan or screenshot with even light. Adaptive for a photo with a shadow, because it decides for each part of the image on its own."}, {"q": "How do I read text from an image with OpenCV in Python?", "a": "Open it in gray with cv2.imread, make small text larger, turn it black and white, then pass the result to pytesseract.image_to_string. The tool on this page writes that code."}, {"q": "Why does pytesseract return an empty string?", "a": "Often the text is too small, light on dark, or a single word read as a whole page. Enlarge it, invert it, or set --psm 7 for a line and --psm 8 for a word."}]
 ---
 
-# Text recognition with OpenCV's dnn module
+# OCR with OpenCV and Tesseract in Python
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · Updated <time datetime="2026-12-31">31 December 2026</time></p>
 
-<p class="lead">OpenCV is best known for image processing, but since version 4.5 its dnn module also has high-level classes for reading text: one finds text in an image, another reads a cropped line. The reader is the same kind of model this repository uses, a CRNN trained with CTC loss.</p>
+<p class="lead">OpenCV cleans the image and Tesseract reads the text. Most wrong results come from the first half. Try the steps on your own image here, and copy the code when the letters look clear.</p>
 
-## The two classes
+<OcrClean />
+
+The preview does the same calculations as OpenCV, written again in JavaScript. It was not compared with OpenCV pixel by pixel, so small differences are possible, mostly because browsers enlarge images in their own way.
+
+## Install both parts
+
+`pytesseract` only calls the Tesseract program, so you need that too.
+
+```bash
+pip install opencv-python pytesseract
+
+# Debian or Ubuntu
+sudo apt install tesseract-ocr
+# macOS with Homebrew
+brew install tesseract
+```
+
+On a server without a screen, install `opencv-python-headless` in place of `opencv-python`.
+
+## What each step is for
+
+- **Enlarge.** Tesseract works best at 300 dots per inch or more. Screenshots and small crops are far below that, so make them two or three times larger.
+- **Remove specks.** `medianBlur` takes out dots and leaves the letters. An enlarged image has enlarged dots, so the code uses a size of 5 there and 3 otherwise. If thin letters break, leave this step out.
+- **Otsu.** It finds one limit between dark and light for the whole image. Tesseract already does this on its own, so it changes little on a clean scan.
+- **Adaptive.** It compares each pixel with the area around it, so a shadow on one side does no harm. Switch the example above to Otsu to see the difference.
+- **Invert.** Tesseract 4 and later want dark text on a light background.
+
+These points are from Tesseract's own page on [better results](https://github.com/tesseract-ocr/tessdoc/blob/main/ImproveQuality.md), apart from the size for the specks.
+
+### How to set block size and C
+
+The block has to be larger than a letter, or thick letters turn hollow. Start at about twice the height of a capital letter. It must be an odd number.
+
+`C` decides how much darker than its surroundings a pixel must be to stay black. Raise it when the background is spotted, and lower it when letters break apart.
+
+## Get the position of each word
+
+```python
+data = pytesseract.image_to_data(img, config="--psm 6", output_type=pytesseract.Output.DICT)
+for i, word in enumerate(data["text"]):
+    if word.strip() and float(data["conf"][i]) > 60:
+        x, y, w, h = (data[key][i] for key in ("left", "top", "width", "height"))
+        print(word, x, y, w, h)
+```
+
+If you made the image twice as large, divide the numbers by two before you draw them on the original.
+
+## Reading text with OpenCV alone
+
+Since version 4.5, OpenCV can also read text itself, with a trained model that you download. It has two classes for this.
 
 From OpenCV's [text spotting tutorial](https://github.com/opencv/opencv/blob/4.x/doc/tutorials/dnn/dnn_text_spotting/dnn_text_spotting.markdown) (OpenCV 4.5 or later):
 
@@ -23,9 +73,9 @@ From OpenCV's [text spotting tutorial](https://github.com/opencv/opencv/blob/4.x
 
 OpenCV ships no weights itself. The tutorial links pretrained ONNX files, for example a CRNN with 36 classes (digits and lowercase letters) trained on the synthetic MJSynth dataset, and a 94-class model with capitals and punctuation.
 
-## Reading a text line in Python
+### One line of text in Python
 
-The tutorial's example is C++. This is the same code with OpenCV's Python bindings, which name the classes `cv.dnn_TextRecognitionModel` and so on, as OpenCV's own Python tests do. We have not run it for this post, so treat it as a starting point:
+The tutorial's example is C++. This is the same code with OpenCV's Python bindings, which name the classes `cv.dnn_TextRecognitionModel` and so on, as OpenCV's own Python tests do. It was not run for this post, so treat it as a starting point:
 
 ```python
 import cv2 as cv
@@ -60,23 +110,27 @@ The preprocessing lines up, but the exported file does not drop straight into Op
 
 ## When to use what
 
-- **Printed text in documents or screenshots:** Tesseract is the easier start; see [Python OCR](/blog/python-ocr-image-to-text).
-- **Text in photos and scenes:** OpenCV's detector plus a pretrained CRNN.
+- **Printed text in documents or screenshots:** OpenCV and Tesseract, as above. [Python OCR](/blog/python-ocr-image-to-text) shows it without OpenCV.
+- **Text in photos and scenes:** OpenCV's detector plus a trained model.
 - **One fixed, distorted style:** a small CRNN trained on that style, as compared in [Tesseract vs a trained CRNN](/blog/tesseract-vs-crnn-captcha).
 
 ## FAQ
 
 ### Can OpenCV do OCR?
 
-Yes, through its dnn module since OpenCV 4.5: TextDetectionModel finds text and TextRecognitionModel reads it with a CRNN model and CTC decoding. You supply the model file.
+Not by itself. Most people use OpenCV to clean the image and Tesseract to read it. OpenCV can also run a text recognition model, but you have to supply the model file.
 
-### Does OpenCV include OCR models?
+### Which threshold is best for OCR?
 
-No. The OpenCV tutorial links pretrained ONNX models, such as a CRNN for digits and lowercase letters, that you download separately.
+Otsu for a scan or screenshot with even light. Adaptive for a photo with a shadow, because it decides for each part of the image on its own.
 
-### Is OpenCV OCR better than Tesseract?
+### How do I read text from an image with OpenCV in Python?
 
-They suit different text. Tesseract is built for printed documents; OpenCV's detector and CRNN suit text in photos. Neither reads a distorted captcha style well without training on it.
+Open it in gray with cv2.imread, make small text larger, turn it black and white, then pass the result to pytesseract.image_to_string. The tool on this page writes that code.
+
+### Why does pytesseract return an empty string?
+
+Often the text is too small, light on dark, or a single word read as a whole page. Enlarge it, invert it, or set --psm 7 for a line and --psm 8 for a word.
 
 ## Related posts
 

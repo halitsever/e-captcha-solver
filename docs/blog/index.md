@@ -60,6 +60,6 @@ A fake captcha scam tells you to press Windows+R or open Terminal and paste a co
 
 An audio captcha reads out letters or words to type instead of an image puzzle. How it works, why the W3C calls it a poor fit for many users, and options.
 
-## [Text recognition with OpenCV's dnn module](/blog/opencv-ocr-python)
+## [OCR with OpenCV and Tesseract in Python](/blog/opencv-ocr-python)
 
-OpenCV does OCR in its dnn module: a text detector plus a CRNN recognizer with CTC decoding. How the API works in Python and how it compares with this repo.
+Clean a photo or scan for OCR and copy the Python code. Try OpenCV's threshold, blur and resize on your own image, then let Tesseract read the text.
