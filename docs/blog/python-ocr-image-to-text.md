@@ -61,6 +61,8 @@ img = img.point(lambda p: 255 if p > 150 else 0)
 text = pytesseract.image_to_string(img, config="--psm 7")
 ```
 
+To see what each step does to your own image, use the [OpenCV cleaning tool](/blog/opencv-ocr-python). It also writes the code.
+
 ## Route 2: a trained model for one kind of noisy text
 
 Some text defeats general OCR: letters that overlap, lines drawn through them, a background that changes from light to dark. Captchas are the obvious case. For one fixed style, a small model trained on labelled examples of exactly that style reads it far more reliably than a general engine. This repository is an example: a PyTorch CRNN-CTC model that reads E-captcha images.
@@ -100,5 +102,5 @@ Pass --psm 7 for one line or --psm 8 for one word in the config argument. The de
 
 - [How captcha OCR works, step by step](/blog/how-captcha-ocr-works)
 - [Tesseract vs a trained CRNN for captcha text](/blog/tesseract-vs-crnn-captcha)
-- [Text recognition with OpenCV's dnn module](/blog/opencv-ocr-python)
+- [OCR with OpenCV and Tesseract in Python](/blog/opencv-ocr-python)
 - [All posts](/blog/)
