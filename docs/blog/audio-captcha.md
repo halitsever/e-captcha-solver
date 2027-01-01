@@ -1,18 +1,50 @@
 ---
-title: "Audio Captcha: How It Works and Who It Fails"
+title: "Audio Captcha: Try One and Get Past a Hard One"
 titleTemplate: false
-description: "An audio captcha reads out letters or words to type instead of an image puzzle. How it works, why the W3C calls it a poor fit for many users, and options."
-headline: "Audio captchas and accessibility"
+description: "Listen to an audio captcha and type what you hear. Then see how to get one in reCAPTCHA, why the clips sound so creepy, and what hCaptcha offers instead."
+headline: "Audio captcha: hear an example and find your way through"
 date: "2026-11-28"
+updated: "2027-01-01"
 keyword: "audio captcha"
-faq: [{"q": "What is an audio captcha?", "a": "A captcha that plays letters, digits or words over noise and asks you to type what you heard. It is the alternative to image and text captchas for people who cannot see them."}, {"q": "Are audio captchas accessible?", "a": "Only partly. The W3C notes they fail deaf-blind users, people without sound or in noisy places, non-English speakers and many users with cognitive disabilities."}, {"q": "Can bots solve audio captchas?", "a": "Yes. The W3C note cites a study with a 90% success rate against Google's audio reCAPTCHA."}]
+faq: [{"q": "Why are captcha audios so creepy?", "a": "They are distorted on purpose. Noise, odd timing and random words make the clip harder for speech recognition, and stranger for you."}, {"q": "How do I switch reCAPTCHA to audio?", "a": "Press the headphones button in the picture puzzle. Type the numbers you hear, and press R in the box to hear them again."}, {"q": "What is an audio captcha?", "a": "A captcha that plays letters, digits or words over noise and asks you to type what you heard. It is the alternative to image and text captchas for people who cannot see them."}, {"q": "Are audio captchas accessible?", "a": "Only partly. The W3C notes they fail deaf-blind users, people without sound or in noisy places, non-English speakers and many users with cognitive disabilities."}, {"q": "Can bots solve audio captchas?", "a": "Yes. The W3C note cites a study with a 90% success rate against Google's audio reCAPTCHA."}]
 ---
 
-# Audio captchas and accessibility
+# Audio captcha: hear an example and find your way through
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2027-01-01">1 January 2027</time></p>
 
 <p class="lead">An audio captcha plays a short recording of letters, digits or words over background noise and asks you to type what you heard. It exists because image and text captchas lock out people who cannot see them. It solves that for some users and creates new problems for others.</p>
+
+<AudioCaptcha />
+
+Play it once with no noise and once with a lot, and you can hear the problem: the noise is there to confuse software, but it gets in your way too.
+
+## How to get the audio version
+
+| Captcha | Instead of pictures |
+| --- | --- |
+| reCAPTCHA | Press the headphones button in the picture puzzle |
+| AWS WAF (Amazon) | Switch between the picture and audio puzzle |
+| hCaptcha | No audio. A text challenge, or an accessibility cookie |
+| Cloudflare Turnstile | Nothing to solve, at most a checkbox |
+
+[AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/waf-captcha-puzzle-examples.html) plays spoken instructions over background noise. hCaptcha's text challenge only shows up where the site turned it on. The cookie is available by default on every site that uses hCaptcha, and you get it by [signing up on its accessibility page](https://www.hcaptcha.com/accessibility).
+
+## If you cannot make out the audio
+
+These steps are for reCAPTCHA, from [Google's help page](https://support.google.com/recaptcha/answer/6175971?hl=en):
+
+1. Press **Play**, then type the numbers you hear into the box below it.
+2. Press **R** while you are in the box to hear the clip again from the start.
+3. If it does not play, use the download link and open the file in your own player. There you can also slow it down or turn it up.
+4. Ask for a different clip with the reload button. A wrong answer also gives you a new one.
+5. Fill in the rest of the form first. The check expires after a while, and then you have to start over.
+
+If reCAPTCHA refuses you before you hear anything, the clip is not the problem. See [reCAPTCHA verification failed](/blog/recaptcha-verification-failed) or [unusual traffic from your network](/blog/google-captcha-unusual-traffic). If nothing works, write to the site and ask for another way in.
+
+## Why captcha audio sounds so creepy
+
+It is distorted on purpose. Speech recognition is good at clean recordings, so the clips get noise and distortion. The W3C note says listeners often hear what seems to be a word and turns out to be background noise. hCaptcha gives this as a reason not to offer audio at all: attackers forced audio challenges to add "noise, odd timing, unusual word combinations". A flat voice reading random words over a hiss is bound to sound eerie.
 
 ## How it works
 
@@ -42,6 +74,14 @@ This mirrors what happened to text captchas. A small model can learn one style o
 A [math captcha](/blog/mathematical-captcha) is sometimes suggested as an accessible option. It is readable by screen readers, but it adds a calculation, and it is just as easy for scripts.
 
 ## FAQ
+
+### Why are captcha audios so creepy?
+
+They are distorted on purpose. Noise, odd timing and random words make the clip harder for speech recognition, and stranger for you.
+
+### How do I switch reCAPTCHA to audio?
+
+Press the headphones button in the picture puzzle. Type the numbers you hear, and press R in the box to hear them again.
 
 ### What is an audio captcha?
 

@@ -14,6 +14,7 @@ import UnusualTraffic from './UnusualTraffic.vue'
 import RecaptchaFail from './RecaptchaFail.vue'
 import OcrClean from './OcrClean.vue'
 import FakeCaptcha from './FakeCaptcha.vue'
+import AudioCaptcha from './AudioCaptcha.vue'
 
 export default {
   extends: DefaultTheme,
@@ -27,5 +28,6 @@ export default {
     app.component('RecaptchaFail', RecaptchaFail)
     app.component('OcrClean', OcrClean)
     app.component('FakeCaptcha', FakeCaptcha)
+    app.component('AudioCaptcha', AudioCaptcha)
   },
 } satisfies Theme
