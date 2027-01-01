@@ -22,7 +22,7 @@ Google says it detected unusual traffic from your computer network? Pick your de
 
 ## [What is a captcha code?](/blog/what-is-a-captcha-code)
 
-A captcha code is the distorted text you type to prove you are human. How a text captcha is generated step by step, with real samples and the code behind them.
+A captcha code is the distorted text a form asks you to type. Try one here with letters or digits, see real examples, and learn why a right code is refused.
 
 ## [How captcha OCR works, step by step](/blog/how-captcha-ocr-works)
 
