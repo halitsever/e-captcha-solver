@@ -165,5 +165,5 @@ A plain-text sum works with screen readers, but mental arithmetic is hard for so
 - [What is a CAPTCHA challenge-response test?](/blog/what-is-a-captcha-challenge)
 - [What is a captcha code?](/blog/what-is-a-captcha-code)
 - [How captcha OCR works, step by step](/blog/how-captcha-ocr-works)
-- [Audio captchas and accessibility](/blog/audio-captcha)
+- [Audio captcha: hear an example](/blog/audio-captcha)
 - [All posts](/blog/)

@@ -56,9 +56,9 @@ Pick the message you see and get the steps that fit, or paste Google's error cod
 
 A captcha that asks you to paste a command is a scam. Pick how far you got to see what to do, and paste the copied text to read what the command does.
 
-## [Audio captchas and accessibility](/blog/audio-captcha)
+## [Audio captcha: hear an example and find your way through](/blog/audio-captcha)
 
-An audio captcha reads out letters or words to type instead of an image puzzle. How it works, why the W3C calls it a poor fit for many users, and options.
+Listen to an audio captcha and type what you hear. Then see how to get one in reCAPTCHA, why the clips sound so creepy, and what hCaptcha offers instead.
 
 ## [OCR with OpenCV and Tesseract in Python](/blog/opencv-ocr-python)
 
