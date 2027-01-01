@@ -1,20 +1,37 @@
 ---
-title: "What Is a Captcha Code? How Text Captchas Are Made"
+title: "What Is a Captcha Code? See Examples and Try One"
 titleTemplate: false
-description: "A captcha code is the distorted text you type to prove you are human. How a text captcha is generated step by step, with real samples and the code behind them."
+description: "A captcha code is the distorted text a form asks you to type. Try one here with letters or digits, see real examples, and learn why a right code is refused."
 headline: "What is a captcha code?"
 date: "2026-11-28"
+updated: "2027-01-01"
 keyword: "what is a captcha code"
-faq: [{"q": "Why are some letters missing from captcha codes?", "a": "Letters that look alike, such as l and 1 or o and 0, are often left out so people are not asked to guess. E-captcha uses 19 letters and no digits."}, {"q": "What happens if I type the code wrong?", "a": "The site rejects the form and usually shows a new image. Most sites limit the number of attempts."}]
+faq: [{"q": "How do I enter a captcha code?", "a": "Type the characters you see in the picture into the field next to it, in the same order and without spaces. If you cannot read them, press the round arrow or reload button for a new picture instead of guessing."}, {"q": "Why does it say invalid captcha code?", "a": "Often the picture is older than your answer. The site keeps the answer for a short time only, and a reload or a second tab replaces it. Load a new picture and type that one straight away."}, {"q": "Why are some letters missing from captcha codes?", "a": "Letters that look alike, such as l and 1 or o and 0, are often left out so people are not asked to guess. E-captcha uses 19 letters and no digits."}, {"q": "What happens if I type the code wrong?", "a": "The site rejects the form and usually shows a new image. Most sites limit the number of attempts."}]
 ---
 
 # What is a captcha code?
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2027-01-01">1 January 2027</time></p>
 
-<p class="lead">A captcha code is the short string of warped letters or digits that a form asks you to type. The site generated it a moment earlier, drew it into an image with noise on top, and kept the real text on its server. This page shows how such an image is made, using the generator in this repository.</p>
+<p class="lead">A captcha code is the short string of warped letters or digits that a form asks you to type. The site generated it a moment earlier, drew it into an image with noise on top, and kept the real text on its server. Only a person was supposed to be able to read it.</p>
 
-## What you are looking at
+Try a few. "Hard" is what people complain about: more lines, more grain, and letters that run into each other.
+
+<CaptchaCode />
+
+There is nothing to look up. A captcha code is not a password and nobody sends it to you, it is always in the picture on the page. If a page asks you to press keys or paste a command instead, close it: that is a [fake captcha](/blog/fake-captcha-scam).
+
+## Invalid captcha code, although you typed it right
+
+- **The picture is old.** The site keeps the answer for a short time. Load a new picture and type that one straight away.
+- **You have the form open twice.** On many sites, the newest picture replaces the answer of the older one. Close the other tab.
+- **The site cannot recognise you.** It links the answer to your visit with a cookie. If cookies are blocked for the site, no code can be right.
+- **Two characters look alike.** 0 and O, 1 and l, or rn and m. Ask for another picture instead of guessing.
+- **A space came along.** This happens with autocorrect and when you paste.
+
+If the picture itself is the problem, many sites have a button with headphones. Here is [how an audio captcha sounds](/blog/audio-captcha).
+
+## Examples of real captcha codes
 
 Here are real E-captcha images from the repository's `samples/` folder. The file names end in the text each image holds:
 
@@ -56,6 +73,14 @@ A person reads the code by recognising letter shapes. A program can learn the sa
 If a site shows a captcha you did not expect, the [challenge-response explainer](/blog/what-is-a-captcha-challenge) covers why it appears and the other kinds you may meet, from checkboxes to invisible scores.
 
 ## FAQ
+
+### How do I enter a captcha code?
+
+Type the characters you see in the picture into the field next to it, in the same order and without spaces. If you cannot read them, press the round arrow or reload button for a new picture instead of guessing.
+
+### Why does it say invalid captcha code?
+
+Often the picture is older than your answer. The site keeps the answer for a short time only, and a reload or a second tab replaces it. Load a new picture and type that one straight away.
 
 ### Why are some letters missing from captcha codes?
 
