@@ -52,9 +52,9 @@ recaptcha.net is the domain Google offers for reCAPTCHA where google.com is bloc
 
 Pick the message you see and get the steps that fit, or paste Google's error code if you run the site. Covers expired tokens, blocked scripts and wrong keys.
 
-## [Fake captchas that ask you to run a command](/blog/fake-captcha-scam)
+## [Fake captcha: how to spot one and what to do next](/blog/fake-captcha-scam)
 
-A fake captcha scam tells you to press Windows+R or open Terminal and paste a command. How the ClickFix trick works and what to do if you ran it.
+A captcha that asks you to paste a command is a scam. Pick how far you got to see what to do, and paste the copied text to read what the command does.
 
 ## [Audio captchas and accessibility](/blog/audio-captcha)
 

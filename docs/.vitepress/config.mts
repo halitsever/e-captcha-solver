@@ -156,7 +156,7 @@ export default defineConfig({
             { text: 'What is reCAPTCHA?', link: '/blog/what-is-recaptcha' },
             { text: 'What is recaptcha.net?', link: '/blog/what-is-recaptcha-net' },
             { text: 'Verification failed', link: '/blog/recaptcha-verification-failed' },
-            { text: 'Fake captcha scams', link: '/blog/fake-captcha-scam' },
+            { text: 'Fake captcha: what to do', link: '/blog/fake-captcha-scam' },
             { text: 'Audio captchas', link: '/blog/audio-captcha' },
             { text: 'OCR with OpenCV', link: '/blog/opencv-ocr-python' },
           ],
