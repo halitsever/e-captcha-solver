@@ -1,18 +1,34 @@
 ---
-title: "Fake Captcha Scams: Spot a ClickFix Page"
+title: "Fake Captcha: What to Do If You Saw, Pasted or Ran It"
 titleTemplate: false
-description: "A fake captcha scam tells you to press Windows+R or open Terminal and paste a command. How the ClickFix trick works and what to do if you ran it."
-headline: "Fake captchas that ask you to run a command"
+description: "Did a captcha tell you to press Windows+R and paste? Pick how far you got to see what to do, and paste the copied text to read what the command does."
+headline: "Fake captcha: how to spot one and what to do next"
 date: "2026-11-28"
-keyword: "captcha scam"
-faq: [{"q": "Is a captcha that asks me to press Windows+R real?", "a": "No. Real captchas never ask you to open the Run dialog, a terminal or PowerShell, or to paste a command. Close the page."}, {"q": "What does the fake captcha command do?", "a": "It downloads and runs malware, most often an information stealer that takes saved passwords, cookies and crypto wallets, according to Microsoft Threat Intelligence."}, {"q": "Can fake captchas infect a Mac?", "a": "Yes. Microsoft describes a campaign that gave Mac users a Terminal command which installed Atomic macOS Stealer."}]
+updated: "2027-01-01"
+keyword: "fake captcha"
+faq: [{"q": "Is a captcha that asks me to press Windows+R real?", "a": "No. Real captchas never ask you to open the Run dialog, a terminal or PowerShell, or to paste a command. Close the page."}, {"q": "Can I get a virus from clicking a fake captcha?", "a": "The click alone is low risk. ESET says that clicking inside the checkbox isn't enough to install malware. The danger starts when you run the command, install a file or add an extension."}, {"q": "What does the fake captcha command do?", "a": "It downloads and runs malware, most often an information stealer that takes saved passwords, cookies and crypto wallets, according to Microsoft Threat Intelligence."}, {"q": "Can fake captchas infect a Mac?", "a": "Yes. Microsoft describes a campaign that gave Mac users a Terminal command which installed Atomic macOS Stealer."}, {"q": "Where do I report a fake captcha?", "a": "In the US, report it to the FTC at ReportFraud.ftc.gov."}]
 ---
 
-# Fake captchas that ask you to run a command
+# Fake captcha: how to spot one and what to do next
 
-<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="post-meta">By <a href="https://halit.org">Halit Sever</a> · <time datetime="2026-11-28">28 November 2026</time> · Updated <time datetime="2027-01-01">1 January 2027</time></p>
 
-<p class="lead">A real captcha asks you to tick a box, pick images or type what you see. A fake one asks you to press a few keys, paste something and press Enter. That paste is a command the page copied to your clipboard, and running it installs malware. Microsoft calls the technique ClickFix.</p>
+<p class="lead">A captcha that tells you to press keys, paste something and press Enter is fake. It put a command on your clipboard, and running it installs malware. Pick how far you got to see what to do now.</p>
+
+<FakeCaptcha />
+
+The steps come from the advice of [ESET](https://www.eset.com/blog/en/home-topics/privacy-and-identity-protection/fake-captcha-scam-clickfix/), the [FTC](https://consumer.ftc.gov/consumer-alerts/2026/06/how-spot-captcha-scam) and Microsoft. The box explains known parts of a command. It is not a virus scanner and never tells you that a text is safe.
+
+## How to tell a fake captcha from a real one
+
+| A real captcha | A fake captcha |
+| --- | --- |
+| A checkbox, pictures, a slider or a text code inside the page | Steps outside the browser |
+| Needs no key combinations | Windows+R, Ctrl+V, Enter, or a Terminal window |
+| Gives you nothing to paste | Asks you to paste |
+| Installs nothing | Wants a file, an extension or notifications |
+
+No website check needs you to run a command. If a page asks, close it.
 
 ## How the trick works
 
@@ -25,24 +41,18 @@ Microsoft Threat Intelligence described it in [Think before you Click(Fix)](http
 
 Macs are targeted too. Microsoft describes a campaign that showed a fake captcha and, on macOS, gave a Terminal command that asked for the user's password and installed Atomic macOS Stealer, which takes browser cookies, passwords and crypto wallets.
 
-## How to tell a fake captcha from a real one
-
-| A real captcha | A fake captcha |
-| --- | --- |
-| A checkbox, an image grid, a slider or a text code inside the page | Steps that send you outside the browser |
-| Never asks for key combinations | Tells you to press Windows+R or open Terminal or PowerShell |
-| Never asks you to paste anything | Tells you to paste and press Enter |
-| Finishes in the page | Says something like "verification step required" with numbered instructions |
-
-The rule is simple: no website check needs you to run a command. If a page asks, close it.
-
 ## If you already ran it
 
-1. **Disconnect from the internet** to cut the link to the attacker.
-2. **Run a full scan** with your security software, such as Microsoft Defender on Windows.
-3. **Change your passwords from another, clean device**, starting with email and banking, and sign out of other sessions. Stealers take saved passwords and browser cookies, so a new password matters more than a scan.
-4. **Turn on two-step verification** where you have not already.
-5. **Tell your IT team** if it was a work computer. Microsoft's guidance for organisations includes limiting the Run dialog and PowerShell for users who do not need them.
+Choose "I pasted it and pressed Enter" in the tool above for the steps in order. Two things are easy to get wrong:
+
+- **Changing passwords on the same computer.** If a stealer is still running, it gets the new ones too. Use another device.
+- **Stopping after the password change.** Stealers also copy browser cookies, which keep you signed in. Sign out of all other sessions in each account.
+
+A scan that finds nothing is not proof. Microsoft says the final malware is often loaded into memory and seldom saved as a program file. If the computer holds bank or work accounts, ask a professional or your IT team whether to reinstall it.
+
+### See what was run on Windows
+
+Windows remembers what was started from the Run dialog. Press <kbd>Windows</kbd> <kbd>R</kbd> and click the arrow at the right of the box to see the list, without starting anything from it. Microsoft's investigators read the same list from the registry, under `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\RunMRU`. Take a photo of the entry for your IT team, and paste nothing back into the box.
 
 ## Why it works
 
@@ -54,6 +64,10 @@ People are used to captchas, and they are used to following small steps to get p
 
 No. Real captchas never ask you to open the Run dialog, a terminal or PowerShell, or to paste a command. Close the page.
 
+### Can I get a virus from clicking a fake captcha?
+
+The click alone is low risk. ESET says that clicking inside the checkbox isn't enough to install malware. The danger starts when you run the command, install a file or add an extension.
+
 ### What does the fake captcha command do?
 
 It downloads and runs malware, most often an information stealer that takes saved passwords, cookies and crypto wallets, according to Microsoft Threat Intelligence.
@@ -61,6 +75,10 @@ It downloads and runs malware, most often an information stealer that takes save
 ### Can fake captchas infect a Mac?
 
 Yes. Microsoft describes a campaign that gave Mac users a Terminal command which installed Atomic macOS Stealer.
+
+### Where do I report a fake captcha?
+
+In the US, report it to the FTC at [ReportFraud.ftc.gov](https://reportfraud.ftc.gov/).
 
 ## Related posts
 

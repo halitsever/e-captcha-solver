@@ -54,5 +54,5 @@ You can, but forms that use reCAPTCHA from that domain will then fail to load th
 
 - [What reCAPTCHA is and how it decides](/blog/what-is-recaptcha)
 - [Why reCAPTCHA verification failed, and what to do](/blog/recaptcha-verification-failed)
-- [Fake captchas that ask you to run a command](/blog/fake-captcha-scam)
+- [Fake captcha: how to spot one and what to do](/blog/fake-captcha-scam)
 - [All posts](/blog/)

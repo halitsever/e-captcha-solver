@@ -74,6 +74,6 @@ It can be written that way, but then a script can submit the form without it. Th
 ## Related posts
 
 - [What reCAPTCHA is and how it decides](/blog/what-is-recaptcha)
-- [Fake captchas that ask you to run a command](/blog/fake-captcha-scam)
+- [Fake captcha: how to spot one and what to do](/blog/fake-captcha-scam)
 - [Audio captchas and accessibility](/blog/audio-captcha)
 - [All posts](/blog/)
